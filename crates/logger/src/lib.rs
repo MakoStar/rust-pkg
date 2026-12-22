@@ -1,5 +1,5 @@
 use std::fmt::Arguments;
-use std::io::{Result, Write};
+use std::io::Result;
 
 #[doc(hidden)]
 pub use log;
@@ -40,13 +40,15 @@ fn format_record(buf: &mut Formatter, record: &Record<'_>) -> Result<()> {
     let style = level_style(record.level());
     let tag: &str = level_tag(record.level());
 
-    writeln!(
-        buf,
+    let line = format!(
         "[{}][{}] - {}",
         ts.to_string().style(TS_STYLE),
         tag.style(style),
         record.args().to_string().style(style),
-    )
+    );
+    eprintln!("{line}");
+    let _ = buf;
+    Ok(())
 }
 
 #[doc(hidden)]
