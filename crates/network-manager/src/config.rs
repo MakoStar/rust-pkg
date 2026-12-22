@@ -11,6 +11,7 @@ pub struct FetcherConfig {
     pub verify_tls: bool,
     pub default_headers: HashMap<String, String>,
     pub pool_max_idle: usize,
+    pub concurrency: usize,
     pub redirect_follow: bool,
     pub redirect_max: usize,
 }
@@ -26,6 +27,7 @@ impl Default for FetcherConfig {
             verify_tls: false,
             default_headers: HashMap::new(),
             pool_max_idle: 10,
+            concurrency: 8,
             redirect_follow: true,
             redirect_max: 10,
         }
@@ -84,6 +86,11 @@ impl FetcherConfigBuilder {
 
     pub fn pool_max_idle(mut self, n: usize) -> Self {
         self.0.pool_max_idle = n;
+        self
+    }
+
+    pub fn concurrency(mut self, n: usize) -> Self {
+        self.0.concurrency = n.max(1);
         self
     }
 
