@@ -66,7 +66,7 @@ fn decrypt_u32(mut v: Vec<u32>, k: &[u32]) -> Vec<u32> {
 
 fn to_u32_array(data: &[u8], include_length: bool) -> Vec<u32> {
     let len: usize = data.len();
-    let n: usize = if len % 4 == 0 { len / 4 } else { len / 4 + 1 };
+    let n: usize = len.div_ceil(4);
     let mut result: Vec<u32> = if include_length {
         vec![0u32; n + 1]
     } else {
@@ -115,7 +115,7 @@ pub fn decrypt(data: &[u8], key: &[u8; 16]) -> Option<Vec<u8>> {
     if data.is_empty() {
         return Some(Vec::new());
     }
-    if data.len() < 8 || data.len() % 4 != 0 {
+    if data.len() < 8 || !data.len().is_multiple_of(4) {
         return Some(data.to_vec());
     }
 
